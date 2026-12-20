@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanish Choudhary | Python Developer Portfolio</title>
+<meta name="description" content="Portfolio of Tanish Choudhary, a computer science student with Python, Java and C++ experience, building backend, algorithm and security projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F5F1; --ink:#12203A; --muted:#51607A; --line:#C9D1C6;
+  --signal:#F2B705; --panel:#E6EAE2;
+  --font:"Bricolage Grotesque","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:5}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+.nav a{text-decoration:none;margin-left:22px;font-size:15px}
+.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.nav .brand{margin:0;font-weight:800}
+.hero{padding:88px 0 72px}
+.hero h1{font-size:clamp(56px,13vw,148px);line-height:.92;font-weight:800;letter-spacing:-.035em}
+.hero h1 span{display:block;background:linear-gradient(transparent 62%,var(--signal) 62% 90%,transparent 90%);width:fit-content}
+.hero p.lead{max-width:34em;margin-top:36px;font-size:clamp(19px,2.4vw,24px);color:var(--muted)}
+.btns{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border:2px solid var(--ink);text-decoration:none;font-weight:600;border-radius:2px}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--signal);color:var(--ink);border-color:var(--ink)}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(30px,5vw,46px);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin-bottom:32px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.about p+p{margin-top:16px}
+.facts{background:var(--panel);padding:24px;border-left:6px solid var(--signal)}
+.facts dt{font-weight:600}
+.facts dd{color:var(--muted);margin-bottom:14px}
+.facts dd:last-child{margin-bottom:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{font:inherit;font-size:15px;padding:7px 16px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;border-radius:2px}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.project{border:2px solid var(--ink);padding:24px;background:var(--paper);display:flex;flex-direction:column}
+.project[hidden]{display:none}
+.project.featured{grid-column:1/-1;background:var(--panel);border-left:8px solid var(--signal)}
+.project h3{font-size:22px;line-height:1.2;margin-bottom:8px}
+.project p{color:var(--muted);flex:1}
+.tags{list-style:none;padding:0;margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+.tags li{font-size:14px;background:var(--panel);padding:2px 10px;border-radius:2px}
+.project a{margin-top:16px;font-weight:600}
+ol.timeline{list-style:none;padding:0;border-left:3px solid var(--ink);margin-left:6px}
+ol.timeline li{padding:0 0 32px 28px;position:relative}
+ol.timeline li::before{content:"";position:absolute;left:-10px;top:8px;width:17px;height:17px;background:var(--signal);border:3px solid var(--ink);border-radius:50%}
+ol.timeline h3{font-size:21px}
+ol.timeline .when{color:var(--muted);font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.skills h3{font-size:19px;margin-bottom:8px}
+.skills ul{padding-left:18px;color:var(--muted)}
+.contact p{max-width:32em;color:var(--muted);margin-bottom:24px}
+footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+@media (max-width:760px){
+  .about,.projects,.skills{grid-template-columns:1fr}
+  .nav a:not(.brand){margin-left:14px;font-size:14px}
+  .hero{padding:56px 0 48px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Tanish Choudhary</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <h1>Tanish <span>Choudhary</span></h1>
+    <p class="lead">Computer science student who builds in Python and enjoys the harder problems: encryption, networking and graph algorithms. Java internship experience on top.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">See my projects</a>
+      <a class="btn" href="https://github.com/tanish3106">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/tanish-choudhary-7076a635b/">LinkedIn</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+
+  <section id="about"><div class="wrap about">
+    <div>
+      <h2>About me</h2>
+      <p>I'm a B.Tech student who learns by building. My Computer Networks project is a Python tool that sends files securely using AES-256 encryption, and I'm looking for a Python internship where I can build more like it.</p>
+      <p>I also completed a six-week Java Programming internship at Codtech IT Solutions, and my college projects include route optimization with graph algorithms. I like code that is simple to read and does what it says.</p>
+    </div>
+    <dl class="facts">
+      <dt>Currently</dt><dd>B.Tech student, looking for a Python internship</dd>
+      <dt>Strongest in</dt><dd>Python, with Java internship experience and working knowledge of C++</dd>
+      <dt>Interests</dt><dd>Python development, backend, algorithms, security</dd>
+    </dl>
+  </div></section>
+
+  <section id="projects"><div class="wrap">
+    <h2>Projects</h2>
+    <div class="filters" role="group" aria-label="Filter projects by language">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="python" aria-pressed="false">Python</button>
+      <button type="button" data-f="java" aria-pressed="false">Java</button>
+      <button type="button" data-f="cpp" aria-pressed="false">C++</button>
+    </div>
+    <div class="projects">
+      <article class="project featured" data-l="python">
+        <h3>Secure File Transfer with AES-256</h3>
+        <p>Sends files between machines over sockets, encrypts them with AES-256 and checks integrity with hashing.</p>
+        <ul class="tags"><li>Python</li><li>Sockets</li><li>AES-256</li><li>hashlib</li></ul>
+      </article>
+      <article class="project" data-l="cpp">
+        <h3>Flood Evacuation Route Optimization</h3>
+        <p>Finds the best evacuation routes on a road network that changes as roads flood. Uses Dijkstra, A*, Tarjan's algorithm and max-flow, with a web frontend.</p>
+        <ul class="tags"><li>C++</li><li>Graph algorithms</li><li>Web frontend</li></ul>
+      </article>
+      <article class="project" data-l="java">
+        <h3>Student Management REST API</h3>
+        <p>A Java REST API to create, read, update and delete student records. Built during my Codtech internship.</p>
+        <ul class="tags"><li>Java</li><li>REST API</li><li>CRUD</li></ul>
+      </article>
+      <article class="project" data-l="java">
+        <h3>Banking System</h3>
+        <p>A Java application that models everyday banking: accounts, deposits, withdrawals and balance checks.</p>
+        <ul class="tags"><li>Java</li><li>OOP</li></ul>
+      </article>
+      <article class="project" data-l="java">
+        <h3>ATM Simulator</h3>
+        <p>A Java simulation of an ATM session, from PIN entry to cash withdrawal and balance enquiry.</p>
+        <ul class="tags"><li>Java</li><li>Console app</li></ul>
+      </article>
+      <article class="project" data-l="java">
+        <h3>Alarm Clock</h3>
+        <p>A Java alarm clock that lets the user set a time and rings when it arrives.</p>
+        <ul class="tags"><li>Java</li><li>Time handling</li></ul>
+      </article>
+    </div>
+    <p style="margin-top:28px"><a href="https://github.com/tanish3106">Browse the code on GitHub</a></p>
+  </div></section>
+
+  <section id="experience"><div class="wrap">
+    <h2>Experience</h2>
+    <ol class="timeline">
+      <li>
+        <h3>Java Programming Intern, Codtech IT Solutions Pvt. Ltd.</h3>
+        <p class="when">Hyderabad, 10 June 2026 to 22 July 2026 (6 weeks)</p>
+        <p>Built a student management REST API, an alarm clock, an ATM simulator and a banking system in Java, and presented the work at my college.</p>
+      </li>
+    </ol>
+  </div></section>
+
+  <section id="skills"><div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h3>Languages</h3><ul><li>Python</li><li>Java</li><li>C++</li></ul></div>
+      <div><h3>Backend</h3><ul><li>Socket programming in Python</li><li>REST API design</li><li>Object-oriented programming</li></ul></div>
+      <div><h3>Computer science</h3><ul><li>Graph algorithms</li><li>Data structures</li><li>AES-256 encryption and hashing</li></ul></div>
+    </div>
+  </div></section>
+
+  <section id="contact"><div class="wrap contact">
+    <h2>Let's talk</h2>
+    <p>I'm looking for a role where I can keep building and learning. The best way to reach me is email or LinkedIn.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:choudharytanish2805@gmail.com">choudharytanish2805@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/tanish-choudhary-7076a635b/">LinkedIn</a>
+      <a class="btn" href="https://github.com/tanish3106">GitHub</a>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">&copy; 2026 Tanish Choudhary</div></footer>
+
+<script>
+(function(){
+  var buttons=document.querySelectorAll('.filters button');
+  var cards=document.querySelectorAll('.project');
+  buttons.forEach(function(b){
+    b.addEventListener('click',function(){
+      var f=b.getAttribute('data-f');
+      buttons.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+      cards.forEach(function(c){c.hidden=!(f==='all'||c.getAttribute('data-l')===f)});
+    });
+  });
+})();
+</script>
+</body>
+</html>
